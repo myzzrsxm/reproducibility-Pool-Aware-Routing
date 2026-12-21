@@ -1,0 +1,42 @@
+{
+  "config": {
+    "dataset": "data/Tweets.csv",
+    "budget": 1500,
+    "target_fnr": 0.05,
+    "delta": 0.05,
+    "audit_fraction": 0.2,
+    "threshold": 0.5,
+    "top_k": 6,
+    "seed": 20261215,
+    "repeats": 10,
+    "out_dir": "results_revised",
+    "alpha_text": 1.0,
+    "max_vocab": 12000,
+    "band_edges": [
+      0.2,
+      0.4
+    ],
+    "boundary_weight": 0.75,
+    "stage_share1": null
+  },
+  "budgets": [
+    300,
+    600,
+    900,
+    1200,
+    1500
+  ],
+  "allocation_grid": {
+    "gammas": [
+      0.0,
+      0.1,
+      0.2,
+      0.3
+    ],
+    "stage_shares": [
+      0.25,
+      0.5,
+      0.75
+    ]
+  }
+}

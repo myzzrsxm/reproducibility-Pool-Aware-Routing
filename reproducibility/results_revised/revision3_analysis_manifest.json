@@ -1,0 +1,66 @@
+{
+  "config": {
+    "dataset": "data\\Tweets.csv",
+    "budget": 1500,
+    "target_fnr": 0.05,
+    "delta": 0.05,
+    "audit_fraction": 0.2,
+    "threshold": 0.5,
+    "top_k": 6,
+    "seed": 20261215,
+    "repeats": 10,
+    "out_dir": "results_revised",
+    "alpha_text": 1.0,
+    "max_vocab": 12000,
+    "band_edges": [
+      0.2,
+      0.4
+    ],
+    "boundary_weight": 0.75,
+    "stage_share1": null
+  },
+  "bootstrap": {
+    "n_bootstrap": 2000,
+    "unit": "unique test tweet identifiers (first record per identifier), conditional on fixed predictions and decisions",
+    "interval": "percentile 95% interval of split-averaged FNR",
+    "scope": "descriptive for one frozen workload; not a cross-dataset CI"
+  },
+  "accepted_audit_simulation": {
+    "budgets": [
+      600,
+      1200
+    ],
+    "audit_rates": [
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1.0
+    ],
+    "delta_per_cell": 0.0125,
+    "populations": [
+      "fn1",
+      "fn2",
+      "fp1",
+      "fp2"
+    ],
+    "scope": "planning simulation of four record-count upper endpoints; not an answer-level rank-displacement certificate"
+  },
+  "sampling_design_comparison": {
+    "budgets": [
+      600,
+      1200
+    ],
+    "audit_rates": [
+      0.1,
+      0.25,
+      0.5
+    ],
+    "srs_alpha_per_stage": 0.025,
+    "stratified_alpha_per_stage_stratum": 0.00625,
+    "strata": 4,
+    "allocation": "Neyman-type proxy-variance allocation",
+    "adaptive_certificate": false,
+    "adaptive_scope": "observed residual only; score-ordered selection does not satisfy the finite-population probability design"
+  }
+}
